@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded', () => { const form = document.getElementById('contact-form'); form.addEventListener('submit', (event) => { event.preventDefault(); const message = form.querySelector('.form-message'); message.className = 'form-message success'; message.textContent = 'Thanks! We will be in touch shortly.'; form.reset(); }); });

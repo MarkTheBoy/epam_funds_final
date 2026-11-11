@@ -1,5 +1,5 @@
 {
-  "name": "project-template",
+  "name": "best-shop",
   "version": "1.0.0",
   "description": "Capstone Project Template ",
   "repository": {
@@ -11,6 +11,15 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "compile": "sass src/scss/main.scss src/dist/main.css --no-source-map",
+    "dev": "npm run compile && npx serve src",
+    "lint": "eslint src/js && stylelint \"src/scss/**/*.scss\""
+  },
+  "devDependencies": {
+    "eslint": "^9.17.0",
+    "sass": "^1.83.4",
+    "serve": "^14.2.4",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard-scss": "^14.0.0"
   }
 }
