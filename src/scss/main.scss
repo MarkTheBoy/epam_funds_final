@@ -187,22 +187,25 @@ a.product-image{display:block;color:inherit}
   body[data-page="cart"] .cart-page{padding:20px 0 40px}
 }
 
-/* About page promotional banner uses the same copy and layered layout as Home. */
-@media(min-width:701px){
-  .about-offer{height:auto;aspect-ratio:3.2;margin:10px auto 30px}
-  .about-offer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .about-offer>div{inset:0}
-  .about-offer strong{position:absolute;left:7%;top:10%;font-size:clamp(58px,9vw,130px);line-height:1}
-  .about-offer h2{left:58%;top:18%;font-size:clamp(18px,2.4vw,34px)}
-  .about-offer p{left:58%;top:44%;font-size:clamp(10px,1.25vw,17px);max-width:34%}
-  .about-offer .button{left:58%;top:66%;font-size:clamp(9px,1vw,14px);padding:10px 20px}
-}
+/* Shared Home and About promotional banner. */
+.offer{height:auto;aspect-ratio:3.2;margin-bottom:36px}
+.offer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.offer>.offer-overlay{position:absolute;inset:0}
+.offer strong{position:absolute;left:7%;top:10%;font-size:clamp(58px,9vw,130px);line-height:1}
+.offer .offer-caption{position:absolute;left:9%;top:72%;font-size:clamp(10px,1.25vw,17px);max-width:40%;margin:0}
+.offer .offer-copy{position:absolute;left:58%;top:18%;width:35%}
+.offer .offer-copy h2{position:static;margin:0 0 10px;font-size:clamp(18px,2.4vw,34px)}
+.offer .offer-copy p{position:static;margin:0 0 18px;font-size:clamp(10px,1.25vw,17px);line-height:1.55}
+.offer .offer-copy .button{position:static;font-size:clamp(9px,1vw,14px);padding:10px 20px}
+@media(min-width:701px){main>.offer{height:auto;aspect-ratio:3.2;margin-bottom:36px}}
 @media(max-width:700px){
-  .about-offer{height:170px;margin-bottom:24px}
-  .about-offer strong{font-size:42px;left:6%;top:14%}
-  .about-offer h2{left:48%;top:12%;font-size:12px}
-  .about-offer p{left:48%;top:38%;font-size:7px;max-width:45%}
-  .about-offer .button{left:48%;top:68%;font-size:7px;padding:6px 9px}
+  .offer{height:auto;aspect-ratio:2.1;margin-bottom:24px}
+  .offer strong{left:6%;top:12%;font-size:clamp(32px,11vw,58px)}
+  .offer .offer-caption{left:7%;top:70%;font-size:clamp(7px,2vw,10px);max-width:38%}
+  .offer .offer-copy{left:49%;top:14%;width:46%}
+  .offer .offer-copy h2{font-size:clamp(10px,3vw,15px);margin-bottom:6px}
+  .offer .offer-copy p{font-size:clamp(7px,2vw,10px);margin-bottom:8px}
+  .offer .offer-copy .button{font-size:clamp(7px,1.8vw,9px);padding:6px 9px}
 }
 
 
