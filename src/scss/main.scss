@@ -159,3 +159,49 @@
 .save-review input{accent-color:var(--pink)}
 @media(max-width:700px){.reviews-panel{grid-template-columns:1fr;gap:24px}.detail-tabs{gap:12px}.detail-tabs button{padding:10px 5px;font-size:9px}.review-fields{grid-template-columns:1fr}.team-grid img{aspect-ratio:1.25}.footer-inner{min-height:0}}
 
+/* Compact the non-home, non-catalog pages to match the tighter reference layouts. */
+@media(min-width:701px){
+  body[data-page="about"] .values{padding:42px 0}
+  body[data-page="about"] .story{padding:18px 0 42px;gap:42px}
+  body[data-page="about"] .team{padding-bottom:38px}
+  body[data-page="about"] .offer{margin-bottom:28px}
+  body[data-page="contact"] .contact-info{padding:38px 0 22px}
+  body[data-page="contact"] .contact-form-area{padding-bottom:32px}
+  body[data-page="product"] .product-detail{gap:28px;padding-top:16px;padding-bottom:14px}
+  body[data-page="product"] .product-reviews .detail-tabs{margin-top:18px;margin-bottom:12px}
+  body[data-page="product"] .related{padding-top:8px}
+  body[data-page="cart"] .cart-page{padding:24px 0 42px}
+  body[data-page="cart"] .cart-summary{margin-top:22px}
+  body[data-page="about"] .site-footer,
+  body[data-page="contact"] .site-footer,
+  body[data-page="product"] .site-footer,
+  body[data-page="cart"] .site-footer{margin-top:20px}
+}
+@media(max-width:700px){
+  body[data-page="about"] .values{padding:30px 0}
+  body[data-page="about"] .story{padding:20px 0 30px;gap:24px}
+  body[data-page="about"] .team{padding-bottom:30px}
+  body[data-page="contact"] .contact-info{padding:30px 0 20px}
+  body[data-page="contact"] .contact-form-area{padding-bottom:30px}
+  body[data-page="cart"] .cart-page{padding:20px 0 40px}
+}
+
+/* About page promotional banner uses the same copy and layered layout as Home. */
+@media(min-width:701px){
+  .about-offer{height:auto;aspect-ratio:3.2;margin:10px auto 30px}
+  .about-offer>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .about-offer>div{inset:0}
+  .about-offer strong{position:absolute;left:7%;top:10%;font-size:clamp(58px,9vw,130px);line-height:1}
+  .about-offer h2{left:58%;top:18%;font-size:clamp(18px,2.4vw,34px)}
+  .about-offer p{left:58%;top:44%;font-size:clamp(10px,1.25vw,17px);max-width:34%}
+  .about-offer .button{left:58%;top:66%;font-size:clamp(9px,1vw,14px);padding:10px 20px}
+}
+@media(max-width:700px){
+  .about-offer{height:170px;margin-bottom:24px}
+  .about-offer strong{font-size:42px;left:6%;top:14%}
+  .about-offer h2{left:48%;top:12%;font-size:12px}
+  .about-offer p{left:48%;top:38%;font-size:7px;max-width:45%}
+  .about-offer .button{left:48%;top:68%;font-size:7px;padding:6px 9px}
+}
+
+
