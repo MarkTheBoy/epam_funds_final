@@ -152,6 +152,7 @@
 .review-form em{color:var(--pink)}
 .rating-input{display:flex;gap:12px;align-items:center;color:#111;font-weight:700;margin:10px 0 15px}
 .rating-input span{cursor:pointer;user-select:none}
+a.product-image{display:block;color:inherit}
 .review-form textarea,.review-fields input{width:100%;border:1px solid #df77a7;padding:12px;outline-color:var(--pink)}
 .review-form textarea{height:145px;resize:vertical}
 .review-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}

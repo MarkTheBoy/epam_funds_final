@@ -1,9 +1,14 @@
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     products = await loadProducts();
-    const requestedId = new URLSearchParams(location.search).get('id');
-    const product = products.find((item) => item.id === requestedId) || products[0];
+    const requestedId = new URLSearchParams(location.search).get('id') || sessionStorage.getItem('best-shop-last-product');
     const root = document.getElementById('product-content');
+    const normalizedId = String(requestedId || '').trim().toLowerCase();
+    const product = products.find((item) => String(item.id).trim().toLowerCase() === normalizedId);
+    if (!product) {
+      root.innerHTML = '<div class="empty-state"><h1>Product not found</h1><p>Please choose a suitcase from the catalog.</p><a class="button button-dark" href="catalog.html">Back to catalog</a></div>';
+      return;
+    }
     const relatedProducts = products.filter((item) => item.id !== product.id).sort(() => Math.random() - 0.5).slice(0, 4);
     root.innerHTML = `<a class="back-link" href="catalog.html">← Back to catalog</a>
       <div class="product-detail"><div class="detail-image"><img src="${productImage(product)}" alt="${product.name}"></div>

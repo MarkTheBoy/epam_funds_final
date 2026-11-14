@@ -1,10 +1,10 @@
 const DATA_URL = `${document.body.dataset.page === 'home' ? '' : '../'}assets/data.json`;
 const assetRoot = document.body.dataset.page === 'home' ? 'images/' : '../images/';
 const productAssets = [
-  'Catalog Page/suitcase green-1.png', 'Catalog Page/suitcase blue-1.png', 'Catalog Page/suitcase grey.png',
-  'Catalog Page/suitcase orange.png', 'Catalog Page/suitcase yellow.png', 'Catalog Page/suitcase red-1.png',
-  'Catalog Page/suitcase black.png', 'Catalog Page/suitcase brown.png', 'Catalog Page/kid suitcase-2.png',
-  'Catalog Page/kid suitcase-3.png', 'Catalog Page/kid suitcase-4.png', 'Catalog Page/kid suitcase-5.png',
+  'Catalog Page/Provided/product-01.png', 'Catalog Page/Provided/product-02.png', 'Catalog Page/Provided/product-03.png',
+  'Catalog Page/Provided/product-04.png', 'Catalog Page/Provided/product-05.png', 'Catalog Page/Provided/product-06.png',
+  'Catalog Page/Provided/product-07.png', 'Catalog Page/Provided/product-08.png', 'Catalog Page/Provided/product-09.png',
+  'Catalog Page/Provided/product-10.png', 'Catalog Page/Provided/product-11.png', 'Catalog Page/Provided/product-12.png',
   'Catalog Page/set of suitcases black - small.png', 'Catalog Page/set of suitcases blue - small.png',
   'Catalog Page/set of suitcases green - small.png', 'Catalog Page/set of suitcases red - small.png',
   'Catalog Page/set of suitcases yellow - small.png', 'Homepage/suitcase-beige.png',
@@ -21,7 +21,7 @@ const addToCart = (product, quantity = 1) => {
 };
 const showToast = (message) => { const toast = document.createElement('div'); toast.className = 'toast'; toast.textContent = message; document.body.append(toast); setTimeout(() => toast.remove(), 2600); };
 const stars = (rating) => `<span class="stars">${'★'.repeat(Math.round(rating))}${'☆'.repeat(5 - Math.round(rating))}</span>`;
-const card = (product, imageOverride = '', actionLabel = 'Add to Cart') => `<article class="product-card" data-id="${product.id}"><button class="product-image" aria-label="View ${product.name}">${product.salesStatus ? '<span class="sale-badge">SALE</span>' : ''}<img src="${imageOverride || productImage(product)}" alt="${product.name}" loading="lazy"><span class="quick-view">View product →</span></button><div class="card-info"><h3>${product.name}</h3><strong>$${product.price.toLocaleString()}</strong></div><div class="card-meta"><button class="add-cart" data-id="${product.id}">${actionLabel}</button></div></article>`;
+const card = (product, imageOverride = '', actionLabel = 'Add to Cart') => `<article class="product-card" data-id="${product.id}"><a class="product-image" href="${productUrl(product.id)}" data-product-id="${product.id}" aria-label="View ${product.name}">${product.salesStatus ? '<span class="sale-badge">SALE</span>' : ''}<img src="${imageOverride || productImage(product)}" alt="${product.name}" loading="lazy"><span class="quick-view">View product →</span></a><div class="card-info"><h3><a href="${productUrl(product.id)}" data-product-id="${product.id}">${product.name}</a></h3><strong>$${product.price.toLocaleString()}</strong></div><div class="card-meta"><button class="add-cart" data-id="${product.id}">${actionLabel}</button></div></article>`;
 const productUrl = (id) => `${location.pathname.includes('/html/') ? '' : 'html/'}product.html?id=${encodeURIComponent(id)}`;
 let products = [];
 const loadProducts = async () => { const response = await fetch(DATA_URL); if (!response.ok) throw new Error('Unable to load product catalog'); return (await response.json()).data; };
@@ -37,11 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelector('.menu-toggle')?.addEventListener('click', () => document.querySelector('.main-nav').classList.toggle('is-open'));
   document.addEventListener('click', (event) => {
     const target = event.target;
+    const productLink = target.closest('[data-product-id]');
+    if (productLink) sessionStorage.setItem('best-shop-last-product', productLink.dataset.productId);
     if (target.closest('.login-trigger')) openLogin();
     if (target.closest('.modal-close') || target.classList.contains('modal-backdrop')) document.getElementById('modal-root').innerHTML = '';
     const toggle = target.closest('.password-toggle'); if (toggle) { const input = document.getElementById('password'); input.type = input.type === 'password' ? 'text' : 'password'; toggle.textContent = input.type === 'password' ? 'Show' : 'Hide'; }
     const add = target.closest('.add-cart'); if (add) { const item = products.find((p) => p.id === add.dataset.id); if (item) { event.stopPropagation(); addToCart(item); } }
-    const product = target.closest('[data-id]'); if (product && !target.closest('button.add-cart')) location.href = productUrl(product.dataset.id);
+    const product = target.closest('[data-id]'); if (product && !target.closest('button.add-cart') && !target.closest('a')) location.href = productUrl(product.dataset.id);
   });
   document.addEventListener('submit', (event) => { if (event.target.id === 'login-form') { event.preventDefault(); event.target.querySelector('.form-message').textContent = 'You are logged in.'; setTimeout(() => document.getElementById('modal-root').innerHTML = '', 700); } });
 });

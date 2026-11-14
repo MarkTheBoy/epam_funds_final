@@ -3171,6 +3171,11 @@ img {
   user-select: none;
 }
 
+a.product-image {
+  display: block;
+  color: inherit;
+}
+
 .review-form textarea, .review-fields input {
   width: 100%;
   border: 1px solid #df77a7;
