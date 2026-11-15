@@ -8,7 +8,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const validateField = (field, showMessage = false) => {
     const isEmail = field === email;
     const isValid = field.value.trim().length > 0 && (!isEmail || emailPattern.test(field.value.trim()));
-    field.setCustomValidity(isValid ? '' : (isEmail && field.value.trim() ? 'Enter a valid email address.' : 'This field is required.'));
+    let validationMessage = '';
+    if (!isValid) {
+      validationMessage = isEmail && field.value.trim()
+        ? 'Enter a valid email address.'
+        : 'This field is required.';
+    }
+    field.setCustomValidity(validationMessage);
     field.setAttribute('aria-invalid', String(!isValid));
     if (showMessage && !isValid) message.textContent = field.validationMessage;
     return isValid;

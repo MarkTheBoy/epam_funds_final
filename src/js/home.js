@@ -64,15 +64,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    products = await loadProducts();
-    const render = (selector, list, images = [], actionLabel) => {
+    const products = await loadProducts();
+    window.productCatalog = products;
+    const render = (selector, list, actionLabel = 'Add to Cart', images = []) => {
       const element = document.querySelector(selector);
       if (element) element.innerHTML = list.map((product, index) => card(product, images[index], actionLabel)).join('');
     };
     const selectedProducts = products.filter((product) => product.blocks?.includes('Selected Products'));
     const newProducts = products.filter((product) => product.blocks?.includes('New Products Arrival'));
     render('#selected-products', selectedProducts);
-    render('#new-products', newProducts, [], 'View Product');
+    render('#new-products', newProducts, 'View Product');
   } catch (error) {
     showToast(error.message);
   }

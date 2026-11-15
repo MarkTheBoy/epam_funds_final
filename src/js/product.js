@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    products = await loadProducts();
+    const products = await loadProducts();
+    window.productCatalog = products;
     const requestedId = new URLSearchParams(location.search).get('id') || sessionStorage.getItem('best-shop-last-product');
     const root = document.getElementById('product-content');
     const normalizedId = String(requestedId || '').trim().toLowerCase();

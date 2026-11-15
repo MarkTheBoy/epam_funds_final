@@ -35,7 +35,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
 
   try {
-    products = await loadProducts();
+    const products = await loadProducts();
+    window.productCatalog = products;
     filtered = [...products];
     render();
     renderBestSets(products);
