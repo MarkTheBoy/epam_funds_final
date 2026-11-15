@@ -1,12 +1,79 @@
+const travelSlides = [
+  'images/Homepage/suitcase real-live.png',
+  'images/Homepage/suitcase real-live-1.png',
+  'images/Homepage/suitcase real-live-2.png',
+  'images/Homepage/suitcase real-live-3.png'
+];
+const travelCaptions = [
+  ['Discover somewhere new.', 'Make every journey memorable.', 'Pack light and go far.', 'Your next adventure awaits.'],
+  ['Find your way to the coast.', 'Take the scenic route.', 'A little trip goes a long way.', 'Travel at your own pace.'],
+  ['Ready for the next stop?', 'Bring home a new story.', 'Go where the day takes you.', 'Every mile has a memory.']
+];
+
 document.addEventListener('DOMContentLoaded', async () => {
+  const travelGrid = document.querySelector('.travel-grid');
+  if (travelGrid) {
+    const carousel = document.createElement('div');
+    carousel.className = 'travel-carousel';
+    travelGrid.parentNode.insertBefore(carousel, travelGrid);
+    carousel.append(travelGrid);
+
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'slider-prev';
+    previous.setAttribute('aria-label', 'Previous travel photos');
+    previous.textContent = '‹';
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'slider-next';
+    next.setAttribute('aria-label', 'Next travel photos');
+    next.textContent = '›';
+
+    carousel.prepend(previous);
+    carousel.append(next);
+
+    let offset = 0;
+    const renderSlides = () => {
+      const visibleSlides = Math.min(3, travelSlides.length);
+      travelGrid.replaceChildren();
+      for (let index = 0; index < visibleSlides; index += 1) {
+        const slideIndex = (offset + index) % travelSlides.length;
+        const tile = document.createElement('article');
+        tile.className = 'travel-slide';
+        tile.style.backgroundImage = `url("${travelSlides[slideIndex]}")`;
+
+        const title = document.createElement('strong');
+        title.textContent = travelCaptions[index][Math.floor(Math.random() * travelCaptions[index].length)];
+        const description = document.createElement('small');
+        description.textContent = 'Duis vestibulum elit vel neque. Quisque scelerisque nisi.';
+        tile.append(title, description);
+        travelGrid.append(tile);
+      }
+    };
+
+    previous.addEventListener('click', () => {
+      offset = (offset - 1 + travelSlides.length) % travelSlides.length;
+      renderSlides();
+    });
+    next.addEventListener('click', () => {
+      offset = (offset + 1) % travelSlides.length;
+      renderSlides();
+    });
+    renderSlides();
+  }
+
   try {
     products = await loadProducts();
-    const featured = products.filter((p) => p.blocks.includes('Selected Products') || p.blocks.includes('New Products Arrival'));
-    const render = (selector, list, images = [], actionLabel) => { const element = document.querySelector(selector); if (element) element.innerHTML = list.map((product, index) => card(product, images[index], actionLabel)).join(''); };
-    const homeRoot = 'images/Homepage/';
-    render('#travel-slider', products.slice(0, 4));
-    render('#selected-products', products.slice(0, 4), [`${homeRoot}suitcase red.png`, `${homeRoot}suitcase-beige.png`, `${homeRoot}suitcase-pink.png`, `${homeRoot}suitcase-blue.png`]);
-    render('#new-products', products.slice(8, 12), [`${homeRoot}suitcase hand grey.png`, `${homeRoot}suitcase small yellow.png`, `${homeRoot}suitcase blue.png`, `${homeRoot}suitcase dark-blue.png`], 'View Product');
-    let offset = 0; document.querySelector('.slider-next')?.addEventListener('click', () => { offset = (offset + 1) % products.length; render('#travel-slider', products.slice(offset, offset + 4)); }); document.querySelector('.slider-prev')?.addEventListener('click', () => { offset = (offset - 1 + products.length) % products.length; render('#travel-slider', products.slice(offset, offset + 4)); });
-  } catch (error) { showToast(error.message); }
+    const render = (selector, list, images = [], actionLabel) => {
+      const element = document.querySelector(selector);
+      if (element) element.innerHTML = list.map((product, index) => card(product, images[index], actionLabel)).join('');
+    };
+    const selectedProducts = products.filter((product) => product.blocks?.includes('Selected Products'));
+    const newProducts = products.filter((product) => product.blocks?.includes('New Products Arrival'));
+    render('#selected-products', selectedProducts);
+    render('#new-products', newProducts, [], 'View Product');
+  } catch (error) {
+    showToast(error.message);
+  }
 });

@@ -24,7 +24,7 @@
     "salesStatus": false,
     "rating": 4.0,
     "popularity": 85,
-    "blocks": ["You May Also Like"]
+    "blocks": ["You May Also Like", "Selected Products"]
   },
   {
     "id": "SU003",
@@ -63,7 +63,7 @@
     "salesStatus": false,
     "rating": 4.0,
     "popularity": 70,
-    "blocks": []
+    "blocks": ["New Products Arrival"]
   },
   {
     "id": "SU006",

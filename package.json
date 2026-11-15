@@ -11,9 +11,9 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "compile": "sass src/scss/main.scss src/dist/main.css --no-source-map",
+    "compile": "sass --no-source-map src/scss:src/dist",
     "dev": "npm run compile && npx serve src",
-    "lint": "eslint src/js && stylelint \"src/scss/**/*.scss\""
+    "lint": "eslint \"src/js/**/*.js\" && stylelint \"src/scss/**/*.scss\" \"src/dist/**/*.css\""
   },
   "devDependencies": {
     "eslint": "^9.17.0",

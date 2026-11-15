@@ -1,0 +1,45 @@
+@use "../abstracts/mixins";
+@use "../abstracts/variables" as vars;
+
+@include mixins.below(850px) {
+  body[data-page="cart"] .cart-table-header {
+    display: none;
+  }
+
+  body[data-page="cart"] .cart-item {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "image info delete"
+      "image price delete"
+      "quantity total total";
+    gap: vars.$space-sm vars.$space-md;
+    padding: vars.$space-md 0;
+  }
+
+  body[data-page="cart"] .cart-item .cart-product-image {
+    grid-area: image;
+  }
+
+  body[data-page="cart"] .cart-item .cart-item-info {
+    grid-area: info;
+    min-width: 0;
+  }
+
+  body[data-page="cart"] .cart-item .cart-unit-price {
+    grid-area: price;
+  }
+
+  body[data-page="cart"] .cart-item .quantity {
+    grid-area: quantity;
+  }
+
+  body[data-page="cart"] .cart-item .cart-line-total {
+    grid-area: total;
+    justify-self: end;
+  }
+
+  body[data-page="cart"] .cart-item .remove-item {
+    grid-area: delete;
+    justify-self: end;
+  }
+}

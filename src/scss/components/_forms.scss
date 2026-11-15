@@ -1,0 +1,57 @@
+@use "../abstracts/variables" as vars;
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--pink, #{vars.$color-brand});
+  outline-offset: 2px;
+}
+
+.form-message.error {
+  color: #a32323;
+}
+
+.form-message.success {
+  color: #176b37;
+}
+
+[aria-invalid="true"] {
+  border-color: #a32323;
+}
+
+.password-field {
+  position: relative;
+}
+
+.modal .password-field input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  transform: translateY(-50%);
+  place-items: center;
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.8;
+}
+
+.password-toggle.is-visible::after {
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  transform: rotate(-45deg);
+  background: currentcolor;
+  content: "";
+}

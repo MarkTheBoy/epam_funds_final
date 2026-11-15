@@ -1,0 +1,18 @@
+@use "../abstracts/mixins";
+@use "../abstracts/variables" as vars;
+
+@include mixins.below(vars.$breakpoint-mobile) {
+  body[data-page="product"] .product-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: vars.$space-lg;
+  }
+
+  body[data-page="product"] .detail-image {
+    height: clamp(260px, 75vw, 420px);
+  }
+
+  body[data-page="product"] .detail-tabs {
+    justify-content: space-between;
+    gap: vars.$space-sm;
+  }
+}

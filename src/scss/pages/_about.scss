@@ -1,0 +1,19 @@
+@use "../abstracts/mixins";
+@use "../abstracts/variables" as vars;
+
+@include mixins.below(vars.$breakpoint-tablet) {
+  body[data-page="about"] .story {
+    gap: vars.$space-lg;
+  }
+}
+
+@include mixins.below(vars.$breakpoint-mobile) {
+  body[data-page="about"] .values,
+  body[data-page="about"] .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-page="about"] .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

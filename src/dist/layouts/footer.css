@@ -1,0 +1,4 @@
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--pink, #b92770);
+}

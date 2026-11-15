@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as vars;
+
+.button,
+button {
+  transition: color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.button-pink:hover {
+  background-color: color-mix(in srgb, vars.$color-brand 88%, #000);
+}
+
+.button:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--pink, #{vars.$color-brand});
+  outline-offset: 3px;
+}

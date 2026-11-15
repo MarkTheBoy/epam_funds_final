@@ -1,0 +1,13 @@
+@use "../abstracts/variables" as vars;
+
+.site-header {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+}
+
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav .active {
+  color: var(--pink, #{vars.$color-brand});
+}

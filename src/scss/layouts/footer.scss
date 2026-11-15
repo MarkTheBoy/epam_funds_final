@@ -1,0 +1,6 @@
+@use "../abstracts/variables" as vars;
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--pink, #{vars.$color-brand});
+}
