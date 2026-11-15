@@ -13,6 +13,7 @@
   "scripts": {
     "compile": "sass --no-source-map src/scss:src/dist",
     "dev": "npm run compile && npx serve src",
+    "build": "npm run compile",
     "lint": "eslint \"src/js/**/*.js\" && stylelint \"src/scss/**/*.scss\" \"src/dist/**/*.css\""
   },
   "devDependencies": {
