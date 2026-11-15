@@ -40,7 +40,13 @@ const stars = (rating) => `<span class="stars">${'★'.repeat(Math.round(rating)
 const card = (product, imageOverride = '', actionLabel = 'Add to Cart') => `<article class="product-card" data-id="${product.id}"><a class="product-image" href="${productUrl(product.id)}" data-product-id="${product.id}" aria-label="View ${product.name}">${product.salesStatus ? '<span class="sale-badge">SALE</span>' : ''}<img src="${imageOverride || productImage(product)}" alt="${product.name}" loading="lazy"><span class="quick-view">View product →</span></a><div class="card-info"><h3><a href="${productUrl(product.id)}" data-product-id="${product.id}">${product.name}</a></h3><strong>$${product.price.toLocaleString()}</strong></div><div class="card-meta"><button class="add-cart" data-id="${product.id}">${actionLabel}</button></div></article>`;
 const productUrl = (id) => `${location.pathname.includes('/html/') ? '' : 'html/'}product.html?id=${encodeURIComponent(id)}`;
 window.productCatalog = [];
-const loadProducts = async () => { const response = await fetch(DATA_URL); if (!response.ok) throw new Error('Unable to load product catalog'); return (await response.json()).data; };
+const loadProducts = async () => {
+  const response = await fetch(DATA_URL);
+  if (!response.ok) {
+    throw new Error('Unable to load product catalog');
+  }
+  return (await response.json()).data;
+};
 const openLogin = () => { document.getElementById('modal-root').innerHTML = `<div class="modal-backdrop"><div class="modal"><button class="modal-close" type="button" aria-label="Close login">×</button><p class="eyebrow">Welcome back</p><h2>Log in</h2><form id="login-form"><label>Email<input type="email" required pattern="[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}" placeholder="you@example.com"></label><label>Password<div class="password-field"><input type="password" required minlength="6" id="password"><button type="button" class="password-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div></label><button class="button button-dark" type="submit">Log in <span>→</span></button><p class="form-message"></p></form></div></div>`; };
 document.addEventListener('DOMContentLoaded', () => {
   updateCartCount();
