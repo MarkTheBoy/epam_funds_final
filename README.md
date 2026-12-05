@@ -1,8 +1,8 @@
 # Best Shop
 <img width="1897" height="911" alt="image" src="https://github.com/user-attachments/assets/807423ae-841a-485c-bb67-e8b126d55529" />
-<img width="777" height="878" alt="image" src="https://github.com/user-attachments/assets/c49835e3-8fc9-4dd4-a041-e28673201d18" />
-<img width="750" height="908" alt="image" src="https://github.com/user-attachments/assets/7810513d-f600-40a7-9489-fc5849301e8a" />
-<img width="805" height="902" alt="image" src="https://github.com/user-attachments/assets/08a0025b-36fc-49cd-88f4-7a75ca7ea677" />
+<img width="1722" height="903" alt="image" src="https://github.com/user-attachments/assets/63f42719-85a1-4f19-8a99-c29c8574dfa8" />
+<img width="1897" height="912" alt="image" src="https://github.com/user-attachments/assets/32357bdb-a5b5-4a6f-975b-b9a6ef56dfd7" />
+
 
 
 
