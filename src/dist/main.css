@@ -3036,6 +3036,70 @@ textarea:focus-visible {
   color: var(--pink, #b92770);
 }
 
+.home-hero {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 40px 0 120px;
+  background: #eef0f2;
+}
+
+.home-hero .hero-inner {
+  display: flex;
+  width: min(100% - 48px, 1200px);
+  margin-right: auto;
+  margin-left: auto;
+  height: clamp(360px, 40vw, 520px);
+  padding: 0 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.home-hero .hero-inner > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-hero .hero-inner img {
+  width: 48%;
+  max-width: 560px;
+  height: 100%;
+  flex: 0 1 48%;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    padding: 24px 0 40px;
+  }
+  .home-hero .hero-inner {
+    width: calc(100% - 28px);
+    height: auto;
+    min-height: 330px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+  .home-hero .hero-inner img {
+    width: 46%;
+    flex-basis: 46%;
+  }
+}
+@media (max-width: 480px) {
+  .home-hero .hero-inner {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+  .home-hero .hero-inner img {
+    width: min(100%, 380px);
+    max-height: 280px;
+    align-self: center;
+    flex-basis: auto;
+  }
+}
 .travel-carousel {
   display: grid;
   width: min(100% - 48px, 1200px);
