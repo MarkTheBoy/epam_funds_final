@@ -1,4 +1,11 @@
 # Best Shop
+<img width="1897" height="911" alt="image" src="https://github.com/user-attachments/assets/807423ae-841a-485c-bb67-e8b126d55529" />
+<img width="777" height="878" alt="image" src="https://github.com/user-attachments/assets/c49835e3-8fc9-4dd4-a041-e28673201d18" />
+<img width="750" height="908" alt="image" src="https://github.com/user-attachments/assets/7810513d-f600-40a7-9489-fc5849301e8a" />
+<img width="805" height="902" alt="image" src="https://github.com/user-attachments/assets/08a0025b-36fc-49cd-88f4-7a75ca7ea677" />
+
+
+
 
 Responsive, multi-page suitcase e-shop built with semantic HTML, Sass, and vanilla JavaScript. Product data lives in `src/assets/data.json`; cart contents persist in browser `localStorage`.
 
@@ -36,25 +43,3 @@ git status
 git add -A
 git commit -m "Describe your changes"
 ```
-
-## Create the GitHub repository and push
-
-1. Install GitHub CLI, then sign in once:
-
-   ```bash
-   gh auth login
-   ```
-
-2. Create a private repository named `epam_funds_final` from this project and push the current branch and its commits:
-
-   ```bash
-   gh repo create epam_funds_final --private --source=. --remote=github --push
-   ```
-
-3. Push later commits with:
-
-   ```bash
-   git push github main
-   ```
-
-The repository includes the project source, assets, Sass, compiled CSS, package files, and documentation. Local editor workspace files are excluded from Git.
